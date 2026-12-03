@@ -1,0 +1,44 @@
+# Build outputs
+/dist/
+/bin/
+/obj/
+*.exe
+*.dll
+*.pdb
+*.zip
+
+# Personal screenshots and local runs
+/runs/
+/runtime/
+/screenshots/
+/captures/
+/logs/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.tiff
+*.jsonl
+*.log
+*.tmp
+*.bak
+*.result.json
+/*-result.json
+/*-progress.txt
+
+# Local credentials and settings
+/.codex/
+/.env
+/.env.*
+auth.json
+credentials.json
+*.user
+*.suo
+/.vs/
+
+# OS metadata
+Thumbs.db
+Desktop.ini
+.DS_Store

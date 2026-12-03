@@ -1,0 +1,16 @@
+{
+  "type":"object", "additionalProperties":false,
+  "required":["status","origin","destination","departure_date","return_date","travelers","cabin","outbound_flight","inbound_flight","outbound_time","inbound_time","outbound_arrival_time","inbound_arrival_time","screenshot_amount","screenshot_currency","selected_option_index","warnings"],
+  "properties":{
+    "status":{"type":"string","enum":["candidate","no_match","needs_input","unavailable","error"]},
+    "origin":{"type":["string","null"]},"destination":{"type":["string","null"]},
+    "departure_date":{"type":["string","null"]},"return_date":{"type":["string","null"]},
+    "travelers":{"type":"integer"},"cabin":{"type":["string","null"],"enum":["ECONOMY","PREMIUMECONOMY","BUSINESS","FIRST",null]},
+    "outbound_flight":{"type":["string","null"]},"inbound_flight":{"type":["string","null"]},
+    "outbound_time":{"type":["string","null"]},"inbound_time":{"type":["string","null"]},
+    "outbound_arrival_time":{"type":["string","null"]},"inbound_arrival_time":{"type":["string","null"]},
+    "screenshot_amount":{"type":["string","null"]},"screenshot_currency":{"type":["string","null"]},
+    "selected_option_index":{"type":["integer","null"]},
+    "warnings":{"type":"array","items":{"type":"string"}}
+  }
+}
