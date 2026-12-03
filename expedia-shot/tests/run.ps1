@@ -10,13 +10,14 @@ $taskDistDir = [System.IO.Path]::GetFullPath((Join-Path $taskProjectDir 'dist'))
 $taskOutputDir = [System.IO.Path]::GetFullPath((Join-Path $taskDistDir 'tests'))
 $taskCompiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $taskBridgeSource = Join-Path $taskProjectDir 'src\QuoteBridge.cs'
+$taskOptionsSource = Join-Path $taskProjectDir 'src\SearchOptions.cs'
 $taskTestSource = Join-Path $taskTestDir 'BridgeTests.cs'
 $taskTestExe = Join-Path $taskOutputDir 'BridgeTests.exe'
 
 if ((Split-Path -Parent $taskDistDir) -ne $taskProjectDir -or (Split-Path -Parent $taskOutputDir) -ne $taskDistDir) {
     throw 'The test build output must remain inside the project dist directory.'
 }
-foreach ($taskRequiredFile in @($taskCompiler, $taskBridgeSource, $taskTestSource)) {
+foreach ($taskRequiredFile in @($taskCompiler, $taskBridgeSource, $taskOptionsSource, $taskTestSource)) {
     if (-not (Test-Path -LiteralPath $taskRequiredFile -PathType Leaf)) {
         throw ('Required file is missing: ' + $taskRequiredFile)
     }
@@ -45,6 +46,7 @@ $taskCompilerArgs = @(
     '/reference:System.Web.Extensions.dll'
     '/reference:System.Core.dll'
     $taskBridgeSource
+    $taskOptionsSource
     $taskTestSource
 )
 & $taskCompiler @taskCompilerArgs

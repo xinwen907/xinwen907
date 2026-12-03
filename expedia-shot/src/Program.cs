@@ -56,6 +56,21 @@ namespace ExpediaShot
                     return 0;
                 }
 
+                if (args.Length > 0 && args[0] == "--run-options")
+                {
+                    if (args.Length != 3) throw new ArgumentException("用法：--run-options image.png options.json");
+                    var serializer = new JavaScriptSerializer { MaxJsonLength = 1024 * 1024 };
+                    var options = serializer.Deserialize<SearchOptions>(File.ReadAllText(args[2], Encoding.UTF8));
+                    if (options == null) throw new ArgumentException("查询条件文件为空。");
+                    using (var cancellation = new CancellationTokenSource())
+                    {
+                        Console.CancelKeyPress += delegate(object sender, ConsoleCancelEventArgs e) { e.Cancel = true; cancellation.Cancel(); };
+                        var result = QuoteBridge.Run(args[1], options, delegate(string message) { WriteUtf8(Console.OpenStandardError(), message); }, cancellation.Token);
+                        WriteJson(result);
+                    }
+                    return 0;
+                }
+
                 bool preview = args.Length > 0 && args[0] == "--preview";
                 if (preview && (args.Length < 2 || args.Length > 3)) throw new ArgumentException("用法：--preview preview.png [verified-result.json]");
                 bool smoke = args.Length == 1 && args[0] == "--smoke";
